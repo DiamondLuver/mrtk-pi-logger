@@ -28,7 +28,7 @@ or a replug; the `by-id` name does not.
 curl -fsSL https://get.docker.com | sh
 sudo usermod -aG docker $USER   # log out and back in
 
-git clone <this repo> ~/mrtk && cd ~/mrtk
+git clone https://github.com/DiamondLuver/mrtk-pi-logger.git ~/mrtk && cd ~/mrtk
 mkdir -p workspace data
 cp .env.example .env
 sed -i "s/^MRTK_AUTH_TOKEN=.*/MRTK_AUTH_TOKEN=$(openssl rand -hex 32)/" .env

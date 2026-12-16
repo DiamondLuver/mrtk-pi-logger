@@ -1,0 +1,20 @@
+# MRTKLIB Web UI on a Raspberry Pi, reached through Tailscale Serve.
+# Settings come from .env (copy .env.example).
+services:
+  mrtklib-web-ui:
+    image: hatognss/mrtklib-docker-ui:${MRTK_UI_VERSION:-0.5.0}
+    ports:
+      # Localhost only. Tailscale Serve is the only way in from other devices.
+      # Never change this to 0.0.0.0 or forward it on the router.
+      - "127.0.0.1:8080:8000"
+    volumes:
+      - ${WORKSPACE_DIR:-./workspace}:/workspace:rw
+      - ${DATA_DIR:-./data}:/data:ro
+    devices:
+      # Stable host path (/dev/serial/by-id/...) -> fixed name in the container
+      - "${GNSS_DEVICE:?set GNSS_DEVICE in .env}:/dev/ttyACM0"
+    environment:
+      - PUID=${PUID:-1000}
+      - PGID=${PGID:-1000}
+      - MRTK_AUTH_TOKEN=${MRTK_AUTH_TOKEN:?set MRTK_AUTH_TOKEN in .env}
+    restart: unless-stopped
